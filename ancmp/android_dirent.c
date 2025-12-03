@@ -92,7 +92,7 @@ android_dirent_t *android_readdir(android_DIR *dirp) {
 
 android_dirent_t *android_readdir(DIR *dirp) {
     static android_dirent_t ret;
-    struct dirent *tmp = readdir(dirp);
+    struct dirent64 *tmp = readdir64(dirp);
     if (tmp) {
         strncpy(ret.d_name, tmp->d_name, sizeof(ret.d_name) - 1);
         ret.d_name[sizeof(ret.d_name) - 1] = '\0';
