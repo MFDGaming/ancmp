@@ -45,6 +45,7 @@ android_dirent_t *android_readdir(android_DIR *dirp);
 
 #else
 
+#define __USE_LARGEFILE64
 #include <dirent.h>
 
 #define android_DIR DIR
